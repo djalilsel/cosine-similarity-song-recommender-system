@@ -1,0 +1,77 @@
+# Content‑Based Music Recommender
+
+## Overview
+This mini‑project demonstrates a **content‑based recommender** built on audio features and cosine similarity.  
+It’s meant as a concise ML proof‑of‑concept to show recruiters the end‑to‑end pipeline: data cleaning, feature scaling, similarity computation and simple visualization.
+
+The work is entirely notebook‑based and emphasizes **exploration, modeling logic and interpretation** rather than production engineering.
+
+---
+
+## Problem Statement
+Given a library of tracks with numeric audio features, how can we suggest songs similar to a user’s favorite without any explicit ratings?
+
+Typical use‑cases include:
+- personalized playlist generation
+- exploratory music discovery
+- demonstrating recommender concepts
+
+---
+
+## Dataset
+- CSV of Spotify tracks with audio attributes (danceability, energy, tempo, etc.)
+- No user feedback or labels
+- Pre‑filtered and cleaned for duplicates/missing values – only processed data is checked in
+
+---
+
+## Approach
+Notebook workflow:
+
+1. **Data import & cleaning**
+   - drop irrelevant columns
+   - remove duplicates and nulls
+
+2. **Feature scaling**
+   - standardize numeric audio features
+
+3. **Similarity computation**
+   - build cosine‑similarity matrix over scaled features
+
+4. **Recommendation function**
+   - find nearest neighbours for a given track ID
+
+5. **Visualization**
+   - distribution of pairwise similarities
+   - PCA scatter showing a seed track and its neighbours
+
+---
+
+## Results
+- Function returns plausible similar tracks based on audio feature proximity
+- Distribution plot highlights most pairs are dissimilar, with a tail of close matches
+- PCA view lets you visually inspect neighborhoods in reduced space
+
+---
+
+## Limitations
+- Content‑based method ignores user preferences and context
+- Relies solely on the chosen audio features; semantic similarity may be missed
+- Not optimized for large catalogs – similarity matrix is O(n²)
+
+---
+
+## Future Improvements
+- Incorporate metadata or lyrics for richer similarity
+- Add collaborative filtering or hybrid approaches
+- Use approximate nearest‑neighbour search for scalability
+- Wrap logic into an API or Streamlit demo
+
+---
+
+## Takeaways
+This project provides hands‑on exposure to:
+- basic recommender system concepts
+- preprocessing & scaling of tabular data
+- using cosine similarity for item retrieval
+- interpreting ML outputs in notebook form
